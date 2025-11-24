@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğretmenler Günü Kutlu Olsun</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 9999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .teacher-name {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .message {
+            color: #333;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin: 30px 0;
+            text-align: justify;
+            padding: 0 20px;
+        }
+
+        .decoration {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #555;
+            font-size: 1.2em;
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+            margin: 30px 0;
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .signature {
+            color: #667eea;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .icon {
+            display: inline-block;
+            margin: 0 10px;
+            animation: rotate 3s infinite linear;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="container">
+        <div class="header">
+            <div class="decoration">🎓✨📚✨🎓</div>
+            <h1>Öğretmenler Gününüz Kutlu Olsun</h1>
+            <div class="teacher-name">Sayın Şeyma Hocam</div>
+        </div>
+
+        <div class="card">
+            <p class="message">
+                Hayatımıza dokunduğunuz her an, geleceğimize ışık tutuyorsunuz. 
+                Sabırla, sevgiyle ve özverinizle bize sadece ders değil, hayatı öğretiyorsunuz. 
+                Her başarımızın arkasında sizin emekleriniz, her adımımızda sizin rehberliğiniz var.
+            </p>
+            
+            <div class="decoration">🌟</div>
+            
+            <p class="message">
+                Bilgiye olan tutkunuzu, öğretmeye olan aşkınızı ve bizlere gösterdiğiniz sabrı 
+                asla unutmayacağız. Siz sadece bir öğretmen değil, aynı zamanda bir rol model, 
+                bir dost ve bir yol göstericisiniz.
+            </p>
+
+            <div class="quote">
+                "Bir öğretmen, bir kitap, bir kalem dünyayı değiştirebilir."
+            </div>
+
+            <p class="message">
+                Bu özel gününüzde, sizlere olan sevgi, saygı ve minnettarlığımızı sunuyoruz. 
+                Emeğiniz için teşekkür ederiz. 24 Kasım Öğretmenler Gününüz kutlu olsun!
+            </p>
+        </div>
+
+        <div class="footer">
+            <div class="icon">🎓</div>
+            <div class="signature">Saygılarımla,<br>Alp</div>
+        </div>
+    </div>
+
+    <script>
+        // Konfeti efekti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7', '#fd79a8', '#fdcb6e', '#e17055'];
+            const confettiCount = 150;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    // Farklı şekiller
+                    if (Math.random() > 0.5) {
+                        confetti.style.borderRadius = '50%';
+                    }
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Konfeti'yi animasyon bitince kaldır
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 30);
+            }
+        }
+
+        // Sayfa yüklendiğinde konfeti başlat
+        window.addEventListener('load', () => {
+            createConfetti();
+            // 5 saniye sonra bir kez daha
+            setTimeout(createConfetti, 5000);
+        });
+    </script>
+</body>
+</html>
